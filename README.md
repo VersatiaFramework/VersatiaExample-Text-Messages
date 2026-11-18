@@ -1,6 +1,6 @@
 # VersatiaExample-Text-Messages
 
-Messages read from YAML files under `messages/`, reloaded with the plugin, sent with runtime arguments: inject `Messages` and write `messages["shop.bought"].send(player, arg("player", player), arg("item", stack), arg("price", 5))`. The text decides what to show of an argument, `{offer}`, `{offer.price.coins}`, `{player.location}`, and the plugin's own `Text` describes the types it shows.
+Messages read from YAML files under `messages/`, reloaded with the plugin, sent with runtime arguments: inject `Messages` and write `messages["shop.bought"].send(player, arg("player", player), arg("item", stack), arg("price", 5))`. The text decides what to show of an argument, `{offer}`, `{offer.price.coins}`, `{player.location}`, and the plugin's own `Text` describes the types it shows. No message names a colour: `<positive>` and `<hint>` are [styles](https://versatia.dev/docs/messages/styles) of the server, and every value in braces takes its accent by itself.
 
 Part of the [Versatia examples](https://github.com/VersatiaFramework/VersatiaExamples); documentation: [Messages](https://versatia.dev/docs/messages).
 
@@ -18,8 +18,9 @@ New stock in 3 min (180 s).
 Chat stays text: <red>not red</red>
 ```
 
-A player joining is greeted with their name, world and position, then sees `shop.bought` for a
-sample sale made through [`Shop.kt`](src/main/kotlin/dev/versatia/example/messages/Shop.kt).
+A player joining is
+greeted with their name, world and position, then sees `shop.bought` for a sample sale made
+through [`Shop.kt`](src/main/kotlin/dev/versatia/example/messages/Shop.kt).
 
 ## Things to try
 
@@ -34,6 +35,14 @@ sample sale made through [`Shop.kt`](src/main/kotlin/dev/versatia/example/messag
   `{ x }`, stay plain text.
 - Ask for `messages["shop.byu"]`: `Plugin VersatiaExample-Text-Messages has no message "shop.byu";
   the messages under "shop" are: shop.open, shop.offer, shop.restock, shop.bought, shop.closed`.
+- Change `accent` in `plugins/VersatiaCore/styles.yml` and run `/versatia reload`: every value in
+  the shop's messages shows the new accent, and no message file was touched. Set
+  `serverTag: "<gold><bold>[Realm]</bold></gold> "` there and reload: the greeting of a joining
+  player opens with the server's tag. Write `<positiv>` in `shop.open` and reload:
+  `message "shop.open" in messages/shop.yml cannot be shown: <positiv> is neither a
+  MiniMessage tag nor a style; the styles in plugins/VersatiaCore/styles.yml are: ...`. Styles
+  have an example of their own,
+  [VersatiaExample-Text-Styles](https://github.com/VersatiaFramework/VersatiaExample-Text-Styles).
 
 ## Building
 
