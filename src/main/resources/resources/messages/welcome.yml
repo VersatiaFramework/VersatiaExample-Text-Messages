@@ -1,4 +1,2 @@
-# <serverTag/> is the server's tag: nothing until plugins/VersatiaCore/styles.yml gives it one,
-# such as serverTag: "<gold><bold>[Realm]</bold></gold> "
 welcome:
-  join: "<neutral><serverTag/>Welcome {player}! You are in {player.world} at {player.location}."
+  join: "<neutral>Welcome {player}! You are in {player.world} at {player.location}."

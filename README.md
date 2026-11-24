@@ -36,9 +36,8 @@ through [`Shop.kt`](src/main/kotlin/dev/versatia/example/messages/Shop.kt).
 - Ask for `messages["shop.byu"]`: `Plugin VersatiaExample-Text-Messages has no message "shop.byu";
   the messages under "shop" are: shop.open, shop.offer, shop.restock, shop.bought, shop.closed`.
 - Change `accent` in `plugins/VersatiaCore/styles.yml` and run `/versatia reload`: every value in
-  the shop's messages shows the new accent, and no message file was touched. Set
-  `serverTag: "<gold><bold>[Realm]</bold></gold> "` there and reload: the greeting of a joining
-  player opens with the server's tag. Write `<positiv>` in `shop.open` and reload:
+  the shop's messages shows the new accent, and no message file was touched. Write `<positiv>` in
+  `shop.open` and reload:
   `message "shop.open" in messages/shop.yml cannot be shown: <positiv> is neither a
   MiniMessage tag nor a style; the styles in plugins/VersatiaCore/styles.yml are: ...`. Styles
   have an example of their own,
